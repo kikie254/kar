@@ -7,9 +7,9 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/biography', label: 'Biography' },
   { path: '/public-record', label: 'Public Record' },
-  { path: '/governance', label: 'Governance' },
-  { path: '/policy-positions', label: 'Policy Areas' },
   { path: '/news', label: 'News & Media' },
+  { path: '/governance', label: 'Governance Library' },
+  { path: '/policy-positions', label: 'Policy Topics' },
   { path: '/contact', label: 'Contact' },
 ];
 
