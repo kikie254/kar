@@ -1,23 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        'forest-green': '#173D2E',
-        'dark-green': '#102C22',
-        'warm-ivory': '#F5F2E9',
-        'muted-gold': '#C8AD70',
-        'charcoal': '#252A26',
+        "uda-yellow": "#F5C400",
+        "deep-charcoal": "#171717",
+        "warm-white": "#FAF9F5",
+        "soft-grey": "#E9E7E1",
+        "dark-text": "#242424",
+        "muted-gold": "#C6A34A"
       },
       fontFamily: {
-        'serif': ['Playfair Display', 'Georgia', 'serif'],
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
-      },
-    },
+        serif: ["Libre Baskerville", "Georgia", "serif"],
+        sans: ["Inter", "system-ui", "sans-serif"]
+      }
+    }
   },
-  plugins: [],
-}
+  plugins: []
+};
