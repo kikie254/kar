@@ -2,85 +2,47 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, Calendar, Award } from 'lucide-react';
+import { ArrowRight, FileText, Calendar, Landmark, BookOpen } from 'lucide-react';
 import Hero from '../components/Hero';
 import { candidateData } from '../data/candidate';
 
-const Home = () => {
-  return (
-    <div className="bg-[#FAF9F5]">
-      {/* Custom Homepage Hero */}
-      <Hero
-        variant="homepage"
-        subtitle="Elgeyo Marakwet County"
-        title="Thomas Kipkoech Karamai"
-        description="Independent website concept presenting professional background and documented public record."
-        showScrollIndicator
-      />
-
-      {/* Introduction Section - Editorial Split */}
-      <IntroSection />
-
-      {/* Featured Sections - Asymmetric Grid */}
-      <FeaturedSections />
-
-      {/* Professional Background - Side by Side */}
-      <BackgroundSection />
-
-      {/* Important Notice */}
-      <NoticeSection />
-
-      {/* Call to Action - Full Width */}
-      <CTASection />
-    </div>
-  );
-};
+const Home = () => (
+  <div className="bg-[#FAF9F5]">
+    <Hero
+      variant="homepage"
+      subtitle="Elgeyo Marakwet County"
+      title="Thomas Kipkoech Karamai"
+      description="An independent public-information concept presenting historical background, source references and county governance material."
+      showScrollIndicator
+    />
+    <IntroSection />
+    <FeaturedSections />
+    <GovernanceFeature />
+    <BackgroundSection />
+    <NoticeSection />
+    <CTASection />
+  </div>
+);
 
 const IntroSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-
   return (
     <section id="introduction" ref={ref} className="py-16 md:py-24 bg-white">
       <div className="container-custom">
         <div className="editorial-grid">
-          {/* Left: Label */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-            transition={{ duration: 0.6 }}
-            className="col-span-12 lg:col-span-3"
-          >
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }} transition={{ duration: 0.6 }} className="col-span-12 lg:col-span-3">
             <div className="lg:sticky lg:top-24">
-              <p className="text-xs text-[#F5C400] font-semibold tracking-widest uppercase mb-2">
-                About
-              </p>
-              <h2 className="text-2xl font-serif font-bold text-[#171717]">
-                Introduction
-              </h2>
+              <p className="text-xs text-[#9A7A00] font-semibold tracking-widest uppercase mb-2">Profile</p>
+              <h2 className="text-2xl font-serif font-bold text-[#171717]">Introduction</h2>
             </div>
           </motion.div>
-
-          {/* Right: Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="col-span-12 lg:col-span-9"
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.6, delay: 0.2 }} className="col-span-12 lg:col-span-9">
             <div className="prose prose-lg max-w-none">
-              <p className="text-lg text-[#242424] leading-relaxed mb-6">
-                {candidateData.introduction}
-              </p>
-              
+              <p className="text-lg text-[#242424] leading-relaxed mb-6">{candidateData.introduction}</p>
               <div className="bg-[#E9E7E1] p-6 mt-8 border-l-4 border-[#F5C400]">
-                <h3 className="text-base font-semibold text-[#171717] mb-3">Factual Context</h3>
-                <p className="text-sm text-[#242424]/80 leading-relaxed">
-                  A June 2021 profile by The Star newspaper identified Thomas Kipkoech Karamai 
-                  as a gubernatorial aspirant in Elgeyo Marakwet County, with a degree in Economics 
-                  from Strathmore University and experience in county government and senior accounts 
-                  management roles.
-                </p>
+                <h3 className="text-base font-semibold text-[#171717] mb-3">Historical public reference</h3>
+                <p className="text-sm text-[#242424]/80 leading-relaxed">A June 2021 profile by The Star identified Thomas Kipkoech Karamai as a gubernatorial aspirant at that time and reported educational and professional background information. This historical report does not establish current candidacy, party affiliation or nomination status.</p>
               </div>
             </div>
           </motion.div>
@@ -93,259 +55,112 @@ const IntroSection = () => {
 const FeaturedSections = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-
+  const cards = [
+    { to: '/biography', title: 'Biography', description: 'Reported education and professional background, with verification status.', icon: FileText, dark: false },
+    { to: '/public-record', title: 'Public Record', description: 'A dated record of information available in cited public sources.', icon: Calendar, dark: true },
+    { to: '/policy-positions', title: 'Policy Documents', description: 'Publication status of policy material; no unapproved positions are attributed.', icon: BookOpen, dark: false },
+  ];
   return (
     <section ref={ref} className="py-16 md:py-24 bg-[#FAF9F5]">
       <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#171717] mb-4">
-            Explore Sections
-          </h2>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ duration: 0.6 }} className="mb-12">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#171717] mb-4">Explore the information</h2>
           <div className="w-16 h-1 bg-[#F5C400]" />
         </motion.div>
-
-        {/* Asymmetric Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Large Feature - Biography */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="md:row-span-2"
-          >
-            <Link
-              to="/biography"
-              className="group block h-full bg-white border border-[#E9E7E1] hover:border-[#F5C400] transition-all duration-300 overflow-hidden"
-            >
-              <div className="p-8 h-full flex flex-col">
-                <div className="w-12 h-12 bg-[#F5C400]/10 flex items-center justify-center mb-6 group-hover:bg-[#F5C400]/20 transition-colors">
-                  <FileText className="text-[#F5C400]" size={24} />
-                </div>
-                <h3 className="text-2xl font-serif font-bold text-[#171717] mb-4 group-hover:text-[#F5C400] transition-colors">
-                  Biography
-                </h3>
-                <p className="text-[#242424]/70 leading-relaxed mb-6 flex-grow">
-                  Education, professional experience, and public service background with 
-                  source verification status.
-                </p>
-                <div className="flex items-center text-sm font-medium text-[#F5C400]">
-                  <span>Read More</span>
-                  <ArrowRight size={16} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                </div>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Small Feature - Public Record */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <Link
-              to="/public-record"
-              className="group block h-full bg-[#171717] border border-[#171717] hover:border-[#F5C400] transition-all duration-300"
-            >
-              <div className="p-6">
-                <div className="w-10 h-10 bg-[#F5C400]/10 flex items-center justify-center mb-4">
-                  <Calendar className="text-[#F5C400]" size={20} />
-                </div>
-                <h3 className="text-xl font-serif font-bold text-[#FAF9F5] mb-3">
-                  Public Record
-                </h3>
-                <p className="text-sm text-[#FAF9F5]/70 leading-relaxed mb-4">
-                  Chronological timeline of documented professional activities.
-                </p>
-                <div className="flex items-center text-xs font-medium text-[#F5C400]">
-                  <span>View Timeline</span>
-                  <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                </div>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Small Feature - Policy Positions */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <Link
-              to="/policy-positions"
-              className="group block h-full bg-white border border-[#E9E7E1] hover:border-[#F5C400] transition-all duration-300"
-            >
-              <div className="p-6">
-                <div className="w-10 h-10 bg-[#F5C400]/10 flex items-center justify-center mb-4 group-hover:bg-[#F5C400]/20 transition-colors">
-                  <Award className="text-[#F5C400]" size={20} />
-                </div>
-                <h3 className="text-xl font-serif font-bold text-[#171717] mb-3 group-hover:text-[#F5C400] transition-colors">
-                  Policy Positions
-                </h3>
-                <p className="text-sm text-[#242424]/70 leading-relaxed mb-4">
-                  Proposed content categories for candidate-approved statements.
-                </p>
-                <div className="flex items-center text-xs font-medium text-[#F5C400]">
-                  <span>Explore Areas</span>
-                  <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                </div>
-              </div>
-            </Link>
-          </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {cards.map((card, index) => {
+            const Icon = card.icon;
+            return (
+              <motion.div key={card.to} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.05 }}>
+                <Link to={card.to} className={`group flex flex-col h-full min-h-64 p-7 border transition-colors ${card.dark ? 'bg-[#171717] border-[#171717] text-[#FAF9F5] hover:border-[#F5C400]' : 'bg-white border-[#E9E7E1] text-[#171717] hover:border-[#C6A34A]'}`}>
+                  <Icon size={24} className="text-[#B18B00] mb-8" />
+                  <h3 className="text-xl font-serif font-bold mb-3">{card.title}</h3>
+                  <p className={`text-sm leading-relaxed mb-7 ${card.dark ? 'text-white/70' : 'text-[#555]'}`}>{card.description}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#9A7A00]">Open section <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></span>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
+
+const GovernanceFeature = () => (
+  <section className="py-16 md:py-20 bg-white border-y border-[#E9E7E1]">
+    <div className="container-custom">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7">
+          <p className="text-xs text-[#9A7A00] font-semibold tracking-widest uppercase mb-3">County reference library</p>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#171717] mb-4">Understand county governance</h2>
+          <p className="text-[#555] leading-relaxed max-w-2xl">Explore a sourced summary of the county governance and Open Government Partnership mechanisms described in the supplied historical brief, including participatory budgeting, open contracting, citizen feedback and project monitoring.</p>
+        </div>
+        <div className="lg:col-span-5 lg:flex lg:justify-end">
+          <Link to="/governance" className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#171717] text-white font-semibold text-sm hover:bg-[#333] transition-colors">View governance reference <Landmark size={18} /></Link>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 const BackgroundSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
-
   return (
-    <section ref={ref} className="py-16 md:py-24 bg-white">
+    <section ref={ref} className="py-16 md:py-24 bg-[#FAF9F5]">
       <div className="container-custom">
         <div className="editorial-grid items-start">
-          {/* Left: Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-            transition={{ duration: 0.6 }}
-            className="col-span-12 lg:col-span-7"
-          >
-            <p className="text-xs text-[#F5C400] font-semibold tracking-widest uppercase mb-3">
-              Professional Background
-            </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#171717] mb-6">
-              Education & Experience
-            </h2>
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }} transition={{ duration: 0.6 }} className="col-span-12 lg:col-span-7">
+            <p className="text-xs text-[#9A7A00] font-semibold tracking-widest uppercase mb-3">Reported background</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#171717] mb-6">Education & experience</h2>
             <div className="space-y-6">
-              <div className="border-l-2 border-[#F5C400] pl-6">
+              <div className="border-l-2 border-[#C6A34A] pl-6">
                 <h3 className="text-lg font-semibold text-[#171717] mb-2">Education</h3>
-                <p className="text-[#242424]/80 leading-relaxed">
-                  Degree in Economics from Strathmore University, as reported by The Star in June 2021.
-                </p>
+                <p className="text-[#555] leading-relaxed">A degree in Economics from Strathmore University was reported by The Star in June 2021. Supporting documentation has not been supplied for this concept site.</p>
               </div>
               <div className="border-l-2 border-[#E9E7E1] pl-6">
-                <h3 className="text-lg font-semibold text-[#171717] mb-2">Professional Experience</h3>
-                <p className="text-[#242424]/80 leading-relaxed">
-                  Historical reporting described experience in senior accounts management roles in both 
-                  public and private sector companies. Specific details require confirmation.
-                </p>
-              </div>
-              <div className="border-l-2 border-[#E9E7E1] pl-6">
-                <h3 className="text-lg font-semibold text-[#171717] mb-2">Public Service</h3>
-                <p className="text-[#242424]/80 leading-relaxed">
-                  Previous reports referenced county government experience. Specific positions and dates 
-                  require verification.
-                </p>
+                <h3 className="text-lg font-semibold text-[#171717] mb-2">Professional experience</h3>
+                <p className="text-[#555] leading-relaxed">Historical reporting referred to senior accounts-management experience and county-government experience. Specific employers, titles, departments and dates remain unverified here.</p>
               </div>
             </div>
-            <Link
-              to="/biography"
-              className="inline-flex items-center mt-8 px-6 py-3 bg-[#171717] text-[#FAF9F5] font-semibold text-sm hover:bg-[#242424] transition-colors"
-            >
-              Full Biography
-              <ArrowRight size={18} className="ml-2" />
-            </Link>
+            <Link to="/biography" className="inline-flex items-center mt-8 px-6 py-3 bg-[#171717] text-white font-semibold text-sm hover:bg-[#333] transition-colors">Read biography <ArrowRight size={18} className="ml-2" /></Link>
           </motion.div>
-
-          {/* Right: Stats/Highlights */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="col-span-12 lg:col-span-5"
-          >
+          <motion.aside initial={{ opacity: 0, x: 20 }} animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }} transition={{ duration: 0.6, delay: 0.15 }} className="col-span-12 lg:col-span-5">
             <div className="bg-[#171717] p-8 text-[#FAF9F5]">
-              <h3 className="text-xl font-serif font-bold mb-6 text-[#F5C400]">
-                Quick Facts
-              </h3>
-              <div className="space-y-6">
-                <div className="pb-6 border-b border-[#FAF9F5]/10">
-                  <p className="text-xs text-[#FAF9F5]/50 uppercase tracking-wider mb-2">County</p>
-                  <p className="text-lg font-semibold">Elgeyo Marakwet</p>
-                </div>
-                <div className="pb-6 border-b border-[#FAF9F5]/10">
-                  <p className="text-xs text-[#FAF9F5]/50 uppercase tracking-wider mb-2">Education</p>
-                  <p className="text-lg font-semibold">Economics, Strathmore University</p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#FAF9F5]/50 uppercase tracking-wider mb-2">Profile Status</p>
-                  <p className="text-lg font-semibold">Gubernatorial Aspirant (2021)</p>
-                </div>
-              </div>
+              <h3 className="text-xl font-serif font-bold mb-6 text-[#F5C400]">Profile details</h3>
+              <dl className="space-y-5">
+                <div className="pb-5 border-b border-white/10"><dt className="text-xs text-white/50 uppercase tracking-wider mb-2">County</dt><dd className="text-lg font-semibold">Elgeyo Marakwet</dd></div>
+                <div className="pb-5 border-b border-white/10"><dt className="text-xs text-white/50 uppercase tracking-wider mb-2">Reported education</dt><dd className="text-base font-semibold">Economics, Strathmore University</dd></div>
+                <div><dt className="text-xs text-white/50 uppercase tracking-wider mb-2">Historical reference</dt><dd className="text-base font-semibold">Gubernatorial aspirant, 2021</dd></div>
+              </dl>
             </div>
-          </motion.div>
+          </motion.aside>
         </div>
       </div>
     </section>
   );
 };
 
-const NoticeSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+const NoticeSection = () => (
+  <section className="py-10 bg-[#E9E7E1]">
+    <div className="container-custom max-w-5xl">
+      <p className="text-sm text-[#555] leading-relaxed"><strong className="text-[#171717]">Editorial notice:</strong> This independent concept is not officially authorised. Historical media references are not evidence of current candidacy, party affiliation or nomination. All biography, photographs, contact details and policy documents require source and permission checks before official publication.</p>
+    </div>
+  </section>
+);
 
-  return (
-    <section ref={ref} className="py-12 bg-[#F5C400]/10 border-y border-[#F5C400]/20">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <h3 className="text-lg font-semibold text-[#171717] mb-3">Important Notice</h3>
-          <p className="text-[#242424]/80 leading-relaxed">
-            {candidateData.disclaimer}
-          </p>
-        </motion.div>
+const CTASection = () => (
+  <section className="py-14 md:py-18 bg-[#171717]">
+    <div className="container-custom flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <p className="text-xs text-[#F5C400] font-semibold tracking-widest uppercase mb-2">Corrections & enquiries</p>
+        <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#FAF9F5]">Have a source or correction?</h2>
+        <p className="text-sm text-[#FAF9F5]/65 mt-2">Use the contact page to identify information that needs review.</p>
       </div>
-    </section>
-  );
-};
-
-const CTASection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  return (
-    <section ref={ref} className="py-20 md:py-28 bg-[#171717] relative overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#F5C400]/5 to-transparent" />
-      
-      <div className="container-custom relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <p className="text-xs text-[#F5C400] font-semibold tracking-widest uppercase mb-4">
-            Get in Touch
-          </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-[#FAF9F5] mb-6">
-            Connect With Us
-          </h2>
-          <p className="text-lg text-[#FAF9F5]/80 leading-relaxed mb-8">
-            For enquiries, collaboration, or more information about this demonstration concept.
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center px-8 py-4 bg-[#F5C400] text-[#171717] font-semibold text-sm tracking-wide hover:bg-[#F5C400]/90 transition-all duration-200 group"
-          >
-            Contact Information
-            <ArrowRight size={18} className="ml-2 group-hover:translate-x-2 transition-transform" />
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+      <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-[#F5C400] text-[#171717] font-semibold text-sm hover:bg-[#E4B800] transition-colors">Contact <ArrowRight size={17} /></Link>
+    </div>
+  </section>
+);
 
 export default Home;
