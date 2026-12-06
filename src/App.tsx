@@ -64,8 +64,9 @@ function AppContent() {
   return (
     <div className="min-h-screen flex flex-col">
       <RouteMetadata />
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[#F5C400] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#171717]">Skip to content</a>
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center bg-[#FAF9F5] text-sm text-[#666]">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
