@@ -61,7 +61,7 @@ const SourcesSection = () => {
           <a href={starArticle} target="_blank" rel="noopener noreferrer" className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#E9E7E1] p-6 hover:border-[#C6A34A] transition-colors">
             <div>
               <h3 className="font-semibold text-[#171717] group-hover:text-[#8A6B00]">The Star — Elgeyo Marakwet aspirants profile</h3>
-              <p className="text-sm text-[#666] mt-1">13 April 2021 · Historical media report</p>
+              <p className="text-sm text-[#666] mt-1">2 June 2021 · Historical media report</p>
             </div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#6B5600]">Read source <ExternalLink size={15} /></span>
           </a>
