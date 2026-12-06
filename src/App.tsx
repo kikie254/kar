@@ -13,13 +13,13 @@ import News from './pages/News';
 import Contact from './pages/Contact';
 
 const routeMeta: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Thomas Kipkoech Karamai | Public Information', description: 'Public information, historical media references and documented professional background.' },
-  '/biography': { title: 'Biography | Thomas Kipkoech Karamai', description: 'Historical and pending-verification information about education and professional background.' },
-  '/public-record': { title: 'Public Record | Thomas Kipkoech Karamai', description: 'A source-conscious timeline of publicly documented historical information.' },
-  '/policy-positions': { title: 'Policy Documents | Thomas Kipkoech Karamai', description: 'Policy content status and candidate-approved documents, where available.' },
-  '/governance': { title: 'County Governance & Accountability | Elgeyo Marakwet', description: 'A historical reference summary of Elgeyo Marakwet County governance and OGP mechanisms.' },
-  '/news': { title: 'News & Media | Thomas Kipkoech Karamai', description: 'Historical media coverage and supplied photographs, with verification notes.' },
-  '/contact': { title: 'Contact | Thomas Kipkoech Karamai', description: 'Contact information for enquiries, pending confirmation.' },
+  '/': { title: 'Thomas Kipkoech Karamai | Elgeyo Marakwet', description: 'Public profile, historical biographical references and county governance resources for Elgeyo Marakwet.' },
+  '/biography': { title: 'Biography | Thomas Kipkoech Karamai', description: 'Education and professional background reported in historical public sources.' },
+  '/public-record': { title: 'Public Record | Thomas Kipkoech Karamai', description: 'A dated timeline of biographical and public references.' },
+  '/policy-positions': { title: 'Policy Areas | Thomas Kipkoech Karamai', description: 'Key county development and public service areas.' },
+  '/governance': { title: 'County Governance & Accountability | Elgeyo Marakwet', description: 'Historical reference to Elgeyo Marakwet County governance and Open Government Partnership mechanisms.' },
+  '/news': { title: 'News & Media | Thomas Kipkoech Karamai', description: 'Historical media coverage and selected photographs.' },
+  '/contact': { title: 'Contact | Thomas Kipkoech Karamai', description: 'Contact information for enquiries.' },
 };
 
 function RouteMetadata() {
