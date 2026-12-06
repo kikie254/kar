@@ -5,7 +5,7 @@ import { CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
 import Hero from '../components/Hero';
 import { biographyData } from '../data/biography';
 
-const starArticle = 'https://www.the-star.co.ke/sports/football/2021-06-02-more-than-10-aspirants-jostle-to-succeed-tolgos-in-elgeyo-marakwet';
+const starArticle = 'https://www.the-star.co.ke/siasa/2021-06-02-more-than-10-aspirants-jostle-to-succeed-tolgos-in-elgeyo-marakwet';
 
 const Biography = () => (
   <div className="bg-[#FAF9F5]">
@@ -61,11 +61,11 @@ const SourcesSection = () => {
           <a href={starArticle} target="_blank" rel="noopener noreferrer" className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#E9E7E1] p-6 hover:border-[#C6A34A] transition-colors">
             <div>
               <h3 className="font-semibold text-[#171717] group-hover:text-[#8A6B00]">The Star — Elgeyo Marakwet aspirants profile</h3>
-              <p className="text-sm text-[#666] mt-1">Historical report · 2021</p>
+              <p className="text-sm text-[#666] mt-1">13 April 2021 · Historical media report</p>
             </div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#6B5600]">Read source <ExternalLink size={15} /></span>
           </a>
-          <p className="text-xs text-[#777] mt-5">The biography distinguishes between details directly reported in the cited article and experience described without specific dates or employer records.</p>
+          <p className="text-xs text-[#777] mt-5">The biography distinguishes between details directly reported in the article and experience described without specific dates or employer records.</p>
         </motion.div>
       </div>
     </section>
