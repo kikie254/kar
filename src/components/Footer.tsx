@@ -20,8 +20,7 @@ const Footer = () => {
           <div className="lg:col-span-5">
             <h3 className="text-xl font-serif font-bold mb-3 text-[#FAF9F5]">Thomas Kipkoech Karamai</h3>
             <p className="text-xs uppercase tracking-widest text-[#F5C400] mb-4 font-medium">Elgeyo Marakwet County</p>
-            <p className="text-sm text-[#FAF9F5]/70 leading-relaxed max-w-md mb-5">An independent public-information website concept containing historical references and county governance material.</p>
-            <p className="text-xs text-[#FAF9F5]/50">Official authorisation and candidate approval have not been confirmed.</p>
+            <p className="text-sm text-[#FAF9F5]/70 leading-relaxed max-w-md mb-5">Public profile information, historical references and county governance resources relating to Elgeyo Marakwet.</p>
           </div>
           <div className="lg:col-span-3">
             <h4 className="text-sm font-semibold mb-4 text-[#F5C400] uppercase tracking-wider">Explore</h4>
@@ -32,15 +31,15 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <h4 className="text-sm font-semibold mb-4 text-[#F5C400] uppercase tracking-wider">Contact information</h4>
             <ul className="space-y-3.5 text-sm text-[#FAF9F5]/70">
-              <li className="flex items-start gap-3"><Mail size={16} className="mt-0.5 text-[#F5C400] flex-shrink-0" /><span>Awaiting confirmation</span></li>
-              <li className="flex items-start gap-3"><Phone size={16} className="mt-0.5 text-[#F5C400] flex-shrink-0" /><span>Awaiting confirmation</span></li>
+              <li className="flex items-start gap-3"><Mail size={16} className="mt-0.5 text-[#F5C400] flex-shrink-0" /><span>Contact details available on request</span></li>
+              <li className="flex items-start gap-3"><Phone size={16} className="mt-0.5 text-[#F5C400] flex-shrink-0" /><span>Use the contact page for enquiries</span></li>
               <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 text-[#F5C400] flex-shrink-0" /><span>Elgeyo Marakwet County, Kenya</span></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-[#FAF9F5]/10 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-[#FAF9F5]/50">
-          <p>© {currentYear} • Independent website concept</p>
-          <p>Not officially affiliated • Pending authorisation</p>
+          <p>© {currentYear} Thomas Kipkoech Karamai</p>
+          <p>Independently published public-information website · Not an official campaign or party channel</p>
         </div>
       </div>
     </footer>
