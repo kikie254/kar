@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import * as LucideIcons from 'lucide-react';
-import { LucideIcon } from 'lucide-react';
+import { Wheat, Heart, Construction, Droplets, GraduationCap, Users, Mountain, Scale, LucideIcon } from 'lucide-react';
 
 interface PolicyCardProps {
   title: string;
@@ -13,10 +12,21 @@ interface PolicyCardProps {
   index: number;
 }
 
+const iconMap: Record<string, LucideIcon> = {
+  Wheat,
+  Heart,
+  Construction,
+  Droplets,
+  GraduationCap,
+  Users,
+  Mountain,
+  Scale,
+};
+
 const PolicyCard = ({ title, description, icon, status, onClick, index }: PolicyCardProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const IconComponent = (LucideIcons as any)[icon] as LucideIcon;
+  const IconComponent = iconMap[icon];
 
   return (
     <motion.button
