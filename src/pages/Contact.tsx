@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { Mail, Phone, MapPin, ArrowUpRight, MessageCircle, ShieldCheck } from 'lucide-react';
 import Hero from '../components/Hero';
 
@@ -39,7 +40,7 @@ const Contact = () => (
   </div>
 );
 
-const ContactItem = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
+const ContactItem = ({ icon, label, value }: { icon: ReactNode; label: string; value: string }) => (
   <div className="flex items-center gap-4 py-5">
     <div className="w-11 h-11 bg-white/5 flex items-center justify-center shrink-0 text-[#F5C400]">{icon}</div>
     <div><p className="text-[11px] text-white/50 uppercase tracking-[0.16em] mb-1">{label}</p><p className="text-sm font-medium text-white">{value}</p></div>
