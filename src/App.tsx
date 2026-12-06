@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Home from './pages/Home';
-import Biography from './pages/Biography';
-import PublicRecord from './pages/PublicRecord';
-import PolicyPositions from './pages/PolicyPositions';
-import Governance from './pages/Governance';
-import News from './pages/News';
-import Contact from './pages/Contact';
+
+const Home = lazy(() => import('./pages/Home'));
+const Biography = lazy(() => import('./pages/Biography'));
+const PublicRecord = lazy(() => import('./pages/PublicRecord'));
+const PolicyPositions = lazy(() => import('./pages/PolicyPositions'));
+const Governance = lazy(() => import('./pages/Governance'));
+const News = lazy(() => import('./pages/News'));
+const Contact = lazy(() => import('./pages/Contact'));
 
 const routeMeta: Record<string, { title: string; description: string }> = {
   '/': { title: 'Thomas Kipkoech Karamai | Elgeyo Marakwet', description: 'Public profile, historical biographical references and county governance resources for Elgeyo Marakwet.' },
@@ -65,16 +66,18 @@ function AppContent() {
       <RouteMetadata />
       <Navbar />
       <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/biography" element={<Biography />} />
-          <Route path="/public-record" element={<PublicRecord />} />
-          <Route path="/policy-positions" element={<PolicyPositions />} />
-          <Route path="/governance" element={<Governance />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center bg-[#FAF9F5] text-sm text-[#666]">Loading page…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/biography" element={<Biography />} />
+            <Route path="/public-record" element={<PublicRecord />} />
+            <Route path="/policy-positions" element={<PolicyPositions />} />
+            <Route path="/governance" element={<Governance />} />
+            <Route path="/news" element={<News />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <AnimatePresence>
