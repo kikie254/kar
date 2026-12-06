@@ -1,8 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* UDA-Inspired Brand Palette */
   --color-uda-yellow: #F5C400;
   --color-deep-charcoal: #171717;
   --color-warm-white: #FAF9F5;
@@ -10,77 +9,101 @@
   --color-dark-text: #242424;
   --color-muted-gold: #C6A34A;
   --color-black: #000000;
-
-  /* Typography */
-  --font-family-serif: 'Libre Baskerville', Georgia, serif;
-  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Libre Baskerville', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   body {
-    font-family: var(--font-family-sans);
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--font-sans);
     color: var(--color-dark-text);
-    background-color: var(--color-warm-white);
+    background: var(--color-warm-white);
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family-serif);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  /* Remove default margins on headings */
   h1, h2, h3, h4, h5, h6 {
     margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid #C6A34A;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #F5C400;
+    color: #171717;
   }
 }
 
 @layer utilities {
   .container-custom {
+    width: 100%;
     max-width: 1280px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
-  
+
+  @media (min-width: 640px) {
+    .container-custom { padding-inline: 1.5rem; }
+  }
+
   @media (min-width: 768px) {
-    .container-custom {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
+    .container-custom { padding-inline: 2rem; }
   }
-  
+
   @media (min-width: 1280px) {
-    .container-custom {
-      padding-left: 3rem;
-      padding-right: 3rem;
-    }
+    .container-custom { padding-inline: 3rem; }
   }
 
   .container-wide {
+    width: 100%;
     max-width: 1440px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
   }
 
   .editorial-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
   @media (min-width: 768px) {
-    .editorial-grid {
-      gap: 2rem;
-    }
+    .editorial-grid { gap: 2rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
