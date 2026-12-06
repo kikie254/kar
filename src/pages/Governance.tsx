@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 import {
   Landmark, Users, FileCheck2, MessageSquareText, ClipboardList,
-  FileText, Scale, MapPin, BookOpen, ArrowRight, CheckCircle2, LucideIcon
+  FileText, Scale, MapPin, BookOpen, ArrowRight, CheckCircle2
 } from 'lucide-react';
 import Hero from '../components/Hero';
+import type { ReactNode } from 'react';
 
 const pillars = [
   {
@@ -85,10 +86,10 @@ const Governance = () => (
     <section className="bg-[#174D32] text-white">
       <div className="container-custom py-9 md:py-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-7">
-          <Fact icon={MapPin} label="County headquarters" value="Iten" />
-          <Fact icon={Landmark} label="County code" value="028" />
-          <Fact icon={CalendarIcon} label="Action plan period" value="Jan–Dec 2017" />
-          <Fact icon={FileText} label="Submission" value="November 2016" />
+          <Fact icon={<MapPin size={19} className="text-[#E7C34A] mt-1 shrink-0" />} label="County headquarters" value="Iten" />
+          <Fact icon={<Landmark size={19} className="text-[#E7C34A] mt-1 shrink-0" />} label="County code" value="028" />
+          <Fact icon={<ClipboardList size={19} className="text-[#E7C34A] mt-1 shrink-0" />} label="Action plan period" value="Jan–Dec 2017" />
+          <Fact icon={<FileText size={19} className="text-[#E7C34A] mt-1 shrink-0" />} label="Submission" value="November 2016" />
         </div>
       </div>
     </section>
@@ -256,10 +257,10 @@ const Governance = () => (
   </div>
 );
 
-function Fact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
+function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
     <div className="flex items-start gap-3">
-      <Icon size={19} className="text-[#E7C34A] mt-1 shrink-0" />
+      {icon}
       <div><p className="text-[10px] uppercase tracking-widest text-white/60 mb-1">{label}</p><p className="text-sm md:text-base font-semibold">{value}</p></div>
     </div>
   );
@@ -272,10 +273,6 @@ function Person({ name, role }: { name: string; role: string }) {
       <p className="text-sm text-[#666] mt-1 leading-relaxed">{role}</p>
     </div>
   );
-}
-
-function CalendarIcon(props: React.ComponentProps<typeof ClipboardList>) {
-  return <ClipboardList {...props} />;
 }
 
 export default Governance;
