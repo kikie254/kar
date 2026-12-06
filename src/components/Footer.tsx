@@ -5,9 +5,9 @@ const footerLinks = [
   { path: '/', label: 'Home' },
   { path: '/biography', label: 'Biography' },
   { path: '/public-record', label: 'Public Record' },
-  { path: '/governance', label: 'Governance' },
-  { path: '/policy-positions', label: 'Policy Areas' },
   { path: '/news', label: 'News & Media' },
+  { path: '/governance', label: 'Governance Library' },
+  { path: '/policy-positions', label: 'Policy Topics' },
   { path: '/contact', label: 'Contact' },
 ];
 
@@ -20,7 +20,7 @@ const Footer = () => {
           <div className="lg:col-span-5">
             <h3 className="text-xl font-serif font-bold mb-3 text-[#FAF9F5]">Thomas Kipkoech Karamai</h3>
             <p className="text-xs uppercase tracking-widest text-[#F5C400] mb-4 font-medium">Elgeyo Marakwet County</p>
-            <p className="text-sm text-[#FAF9F5]/70 leading-relaxed max-w-md">Public profile information, historical references and county governance resources relating to Elgeyo Marakwet.</p>
+            <p className="text-sm text-[#FAF9F5]/70 leading-relaxed max-w-md">Biographical information, dated public references and published media material relating to Thomas Kipkoech Karamai.</p>
           </div>
           <div className="lg:col-span-3">
             <h4 className="text-sm font-semibold mb-4 text-[#F5C400] uppercase tracking-wider">Explore</h4>
