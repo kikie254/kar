@@ -37,9 +37,9 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className="border-t border-[#FAF9F5]/10 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-[#FAF9F5]/50">
+        <div className="border-t border-[#FAF9F5]/10 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-[#FAF9F5]/60">
           <p>© {currentYear} Thomas Kipkoech Karamai</p>
-          <p>Independently published public-information website · Not an official campaign or party channel</p>
+          <p className="font-bold text-[#FAF9F5]">This is an independently developed demonstration concept.</p>
         </div>
       </div>
     </footer>
