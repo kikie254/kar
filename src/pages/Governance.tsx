@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import {
   Landmark, Users, FileCheck2, MessageSquareText, ClipboardList,
-  FileText, Scale, MapPin, Sprout, BookOpen, ArrowRight, CheckCircle2
+  FileText, Scale, MapPin, BookOpen, ArrowRight, CheckCircle2, LucideIcon
 } from 'lucide-react';
 import Hero from '../components/Hero';
 
@@ -256,7 +256,7 @@ const Governance = () => (
   </div>
 );
 
-function Fact({ icon: Icon, label, value }: { icon: typeof MapPin; label: string; value: string }) {
+function Fact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
     <div className="flex items-start gap-3">
       <Icon size={19} className="text-[#E7C34A] mt-1 shrink-0" />
@@ -274,7 +274,7 @@ function Person({ name, role }: { name: string; role: string }) {
   );
 }
 
-function CalendarIcon(props: React.ComponentProps<typeof MapPin>) {
+function CalendarIcon(props: React.ComponentProps<typeof ClipboardList>) {
   return <ClipboardList {...props} />;
 }
 
