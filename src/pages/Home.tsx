@@ -12,14 +12,13 @@ const Home = () => (
       variant="homepage"
       subtitle="Elgeyo Marakwet County"
       title="Thomas Kipkoech Karamai"
-      description="An independent public-information concept presenting historical background, source references and county governance material."
+      description="Public profile information, professional background, public records and county governance resources."
       showScrollIndicator
     />
     <IntroSection />
     <FeaturedSections />
     <GovernanceFeature />
     <BackgroundSection />
-    <NoticeSection />
     <CTASection />
   </div>
 );
@@ -42,7 +41,7 @@ const IntroSection = () => {
               <p className="text-lg text-[#242424] leading-relaxed mb-6">{candidateData.introduction}</p>
               <div className="bg-[#E9E7E1] p-6 mt-8 border-l-4 border-[#F5C400]">
                 <h3 className="text-base font-semibold text-[#171717] mb-3">Historical public reference</h3>
-                <p className="text-sm text-[#242424]/80 leading-relaxed">A June 2021 profile by The Star identified Thomas Kipkoech Karamai as a gubernatorial aspirant at that time and reported educational and professional background information. This historical report does not establish current candidacy, party affiliation or nomination status.</p>
+                <p className="text-sm text-[#242424]/80 leading-relaxed">A June 2021 profile by The Star identified Thomas Kipkoech Karamai as a gubernatorial aspirant at that time and reported educational and professional background information. This reference is dated and should not be read as confirmation of current candidacy or nomination.</p>
               </div>
             </div>
           </motion.div>
@@ -56,9 +55,9 @@ const FeaturedSections = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const cards = [
-    { to: '/biography', title: 'Biography', description: 'Reported education and professional background, with verification status.', icon: FileText, dark: false },
+    { to: '/biography', title: 'Biography', description: 'Education and professional background, with links to available sources.', icon: FileText, dark: false },
     { to: '/public-record', title: 'Public Record', description: 'A dated record of information available in cited public sources.', icon: Calendar, dark: true },
-    { to: '/policy-positions', title: 'Policy Documents', description: 'Publication status of policy material; no unapproved positions are attributed.', icon: BookOpen, dark: false },
+    { to: '/policy-positions', title: 'Policy Documents', description: 'Published policy material and its current publication status.', icon: BookOpen, dark: false },
   ];
   return (
     <section ref={ref} className="py-16 md:py-24 bg-[#FAF9F5]">
@@ -141,14 +140,6 @@ const BackgroundSection = () => {
     </section>
   );
 };
-
-const NoticeSection = () => (
-  <section className="py-10 bg-[#E9E7E1]">
-    <div className="container-custom max-w-5xl">
-      <p className="text-sm text-[#555] leading-relaxed"><strong className="text-[#171717]">Editorial notice:</strong> This independent concept is not officially authorised. Historical media references are not evidence of current candidacy, party affiliation or nomination. All biography, photographs, contact details and policy documents require source and permission checks before official publication.</p>
-    </div>
-  </section>
-);
 
 const CTASection = () => (
   <section className="py-14 md:py-18 bg-[#171717]">
