@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CalendarDays, FileText, Newspaper, Landmark } from 'lucide-react';
+import { ArrowRight, CalendarDays, FileText, Newspaper, Landmark } from 'lucide-react';
 import Hero from '../components/Hero';
 import { candidateData } from '../data/candidate';
 
